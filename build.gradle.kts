@@ -1,6 +1,6 @@
 plugins {
     kotlin("jvm") version "2.4.20"
-    kotlin("plugin.spring") version "2.2.20"
+    kotlin("plugin.spring") version "2.4.20"
     kotlin("plugin.jpa") version "2.4.20"
     id("org.springframework.boot") version "3.5.8"
     id("io.spring.dependency-management") version "1.1.7"
@@ -45,6 +45,16 @@ dependencies {
     testImplementation("com.h2database:h2")
     runtimeOnly("org.postgresql:postgresql")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// KtLint 1.5.0 is built against Kotlin 2.1.0. Keep its worker classpath separate
+// from the Kotlin version used to compile this project.
+configurations.matching { it.name.startsWith("ktlint") }.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin") {
+            useVersion("2.1.0")
+        }
+    }
 }
 
 kotlin {
